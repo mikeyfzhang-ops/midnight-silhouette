@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Midnight Silhouette Haute Couture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Client Concierge</span>
+        <h1 class="section-title">Contact Us</h1>
+        <p class="section-desc">
+          For sizing guidance, order tracking, bespoke inquiries, or return requests, our UK client care team responds within 1 business day.
+        </p>
+      </div>
+
+      <div class="checkout-grid">
+        <div class="summary-box">
+          <h2 style="font-family:var(--font-serif);font-size:28px;font-weight:400;margin-bottom:20px;">Send a Message</h2>
+          <form id="contact-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="c-name">Full Name</label>
+                <input type="text" id="c-name" required placeholder="Your name" />
+              </div>
+              <div class="form-field">
+                <label for="c-email">Email Address</label>
+                <input type="email" id="c-email" required placeholder="you@example.com" />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="c-subject">Subject</label>
+              <input type="text" id="c-subject" required placeholder="Sizing advice, order status, or general inquiry" />
+            </div>
+            <div class="form-field">
+              <label for="c-msg">Message</label>
+              <textarea id="c-msg" rows="5" required placeholder="How may our client care team assist you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Inquiry</button>
+          </form>
+        </div>
+
+        <div class="summary-box">
+          <h2 style="font-family:var(--font-serif);font-size:28px;font-weight:400;margin-bottom:20px;">Company &amp; Support Details</h2>
+          <div style="font-size:14px;color:var(--charcoal);line-height:1.85;">
+            <p style="margin-bottom:14px;">
+              <strong>Legal Entity</strong><br />
+              MIDNIGHT SILHOUETTE HAUTE COUTURE LIMITED<br />
+              Company Number: 17543607 (England &amp; Wales)
+            </p>
+            <p style="margin-bottom:14px;">
+              <strong>Registered Office Address</strong><br />
+              Unit 7, No 510 Monsall Road<br />
+              Wilson Business Park<br />
+              Manchester, Greater Manchester, M40 8WN<br />
+              United Kingdom
+            </p>
+            <p style="margin-bottom:14px;">
+              <strong>Client Support Email</strong><br />
+              <a href="mailto:support@midnightsilhouette.co.uk" style="text-decoration:underline;">support@midnightsilhouette.co.uk</a>
+            </p>
+            <p>
+              <strong>Client Care Hours</strong><br />
+              Monday – Friday: 09:00 – 18:00 GMT<br />
+              Saturday – Sunday: Closed (Email monitored for urgent dispatch inquiries)
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="/products.js"></script>
+  <script src="/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('subject')) {
+        document.getElementById('c-subject').value = params.get('subject');
+      }
+      document.getElementById('contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        window.MSHC.showToast('Inquiry received — we will reply via support@midnightsilhouette.co.uk');
+      });
+    });
+  </script>
+</body>
+</html>

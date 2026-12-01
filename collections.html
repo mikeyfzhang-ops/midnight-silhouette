@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections | Midnight Silhouette Haute Couture</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <main class="section-sm">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:32px;">
+        <span class="eyebrow">Complete Catalog</span>
+        <h1 class="section-title" id="collection-heading">All Collections</h1>
+        <p class="section-desc">
+          Tailored eveningwear, outerwear, silk separates, and suiting. All prices listed in USD with tracked international delivery.
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-cat="all">All Pieces (12)</button>
+          <button class="filter-tab" data-cat="dresses">Evening Dresses</button>
+          <button class="filter-tab" data-cat="outerwear">Outerwear &amp; Blazers</button>
+          <button class="filter-tab" data-cat="separates">Silk &amp; Satin</button>
+          <button class="filter-tab" data-cat="trousers">Trousers &amp; Jumpsuits</button>
+        </div>
+        <select class="sort-select" id="sort-select" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <div class="product-grid" id="collections-grid"></div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="/products.js"></script>
+  <script src="/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      let currentCat = params.get('cat') || 'all';
+      let currentSort = 'featured';
+
+      const grid = document.getElementById('collections-grid');
+      const tabs = document.querySelectorAll('.filter-tab');
+      const heading = document.getElementById('collection-heading');
+      const sortSelect = document.getElementById('sort-select');
+
+      const titles = {
+        all: 'All Collections',
+        dresses: 'Evening & Occasion Dresses',
+        outerwear: 'Tailored Outerwear & Blazers',
+        separates: 'Silk & Satin Separates',
+        trousers: 'Trousers & Jumpsuits'
+      };
+
+      function render() {
+        tabs.forEach((t) => t.classList.toggle('active', t.dataset.cat === currentCat));
+        heading.textContent = titles[currentCat] || 'All Collections';
+
+        let list = window.MSHC_PRODUCTS.slice();
+        if (currentCat !== 'all') {
+          list = list.filter((p) => p.categorySlug === currentCat);
+        }
+        if (currentSort === 'price-asc') list.sort((a, b) => a.price - b.price);
+        if (currentSort === 'price-desc') list.sort((a, b) => b.price - a.price);
+
+        grid.innerHTML = list.map(window.MSHC.renderProductCard).join('');
+        window.MSHC.bindQuickAdd(grid);
+      }
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          currentCat = t.dataset.cat;
+          render();
+        });
+      });
+
+      sortSelect.addEventListener('change', () => {
+        currentSort = sortSelect.value;
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>
